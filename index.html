@@ -1,0 +1,978 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ananya Sales Intelligence | Dynamic 2026 Platform</title>
+
+  <!-- External CDN Dependencies -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <!-- Custom Bright Light Theme Styles -->
+  <style>
+    body {
+      background-color: #f8fafc;
+      color: #0f172a;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    /* Executive Bright Card */
+    .bright-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 4px 20px -2px rgba(124, 58, 237, 0.05), 0 2px 6px -1px rgba(0, 0, 0, 0.02);
+      border-radius: 1rem;
+      transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .bright-card:hover {
+      box-shadow: 0 12px 28px -4px rgba(124, 58, 237, 0.12);
+      border-color: #ddd6fe;
+    }
+
+    /* Podium Medal Card Styles */
+    .podium-1 { background: linear-gradient(135deg, #ffffff 0%, #faf5ff 100%); border: 2px solid #c084fc; }
+    .podium-2 { background: linear-gradient(135deg, #ffffff 0%, #f0fdf4 100%); border: 2px solid #86efac; }
+    .podium-3 { background: linear-gradient(135deg, #ffffff 0%, #f0f9ff 100%); border: 2px solid #7dd3fc; }
+
+    /* Button Styles */
+    .btn-light {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      color: #334155;
+      padding: 0.5rem 1rem;
+      border-radius: 0.75rem;
+      font-size: 0.75rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: all 0.2s ease;
+      cursor: pointer;
+    }
+
+    .btn-light:hover {
+      background: #f1f5f9;
+      border-color: #7c3aed;
+      color: #6d28d9;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #7c3aed, #4f46e5);
+      color: #ffffff;
+      padding: 0.5rem 1.25rem;
+      border-radius: 0.75rem;
+      font-size: 0.75rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: all 0.2s ease;
+      box-shadow: 0 4px 14px rgba(124, 58, 237, 0.25);
+      cursor: pointer;
+    }
+
+    .btn-primary:hover {
+      opacity: 0.95;
+      transform: translateY(-1px);
+    }
+
+    /* Tab Buttons */
+    .nav-tab-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.375rem;
+      padding: 0.5rem 1rem;
+      border-radius: 0.75rem;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: #64748b;
+      transition: all 0.2s ease;
+      cursor: pointer;
+    }
+
+    .nav-tab-btn:hover {
+      color: #7c3aed;
+      background: #f1f5f9;
+    }
+
+    .nav-tab-btn.active {
+      background: #7c3aed;
+      color: #ffffff;
+      box-shadow: 0 2px 8px rgba(124, 58, 237, 0.3);
+    }
+
+    .preset-pill {
+      padding: 0.25rem 0.625rem;
+      border-radius: 9999px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: #64748b;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .preset-pill:hover, .preset-pill.active {
+      background: #7c3aed;
+      color: #ffffff;
+      border-color: #7c3aed;
+      box-shadow: 0 2px 6px rgba(124, 58, 237, 0.25);
+    }
+
+    /* Custom Scrollbars */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #f8fafc; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #7c3aed; }
+  </style>
+</head>
+<body class="min-h-screen pb-12">
+
+  <!-- Top Sticky Navigation Bar -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-50 shadow-sm">
+    <div class="max-w-[1600px] mx-auto px-4 sm:px-6 py-3 flex flex-col md:flex-row md:items-center justify-between gap-4">
+      
+      <!-- Logo & Brand for Ananya -->
+      <div class="flex items-center gap-3">
+        <div class="bg-gradient-to-tr from-purple-600 to-indigo-600 p-2.5 rounded-xl shadow-md shadow-purple-500/20">
+          <i data-lucide="sparkles" class="w-6 h-6 text-white"></i>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="font-bold text-xl tracking-tight text-slate-900">Ananya Analytics</span>
+            <span class="bg-purple-100 text-purple-700 text-[10px] font-bold px-2 py-0.5 rounded-full border border-purple-200 uppercase">DYNAMIC 2026</span>
+          </div>
+          <span class="block text-xs text-slate-500 font-medium">Interactive Temporal Revenue Intelligence</span>
+        </div>
+      </div>
+
+      <!-- Navigation Tabs -->
+      <div class="flex items-center gap-1 bg-slate-100 p-1 rounded-xl border border-slate-200 overflow-x-auto">
+        <button onclick="switchView('overview')" class="nav-tab-btn active" data-view="overview">
+          <i data-lucide="layout-grid" class="w-3.5 h-3.5"></i> Overview
+        </button>
+        <button onclick="switchView('leaderboard')" class="nav-tab-btn" data-view="leaderboard">
+          <i data-lucide="trophy" class="w-3.5 h-3.5"></i> Leaderboard
+        </button>
+        <button onclick="switchView('monthly')" class="nav-tab-btn" data-view="monthly">
+          <i data-lucide="bar-chart-2" class="w-3.5 h-3.5"></i> Monthly Matrix
+        </button>
+        <button onclick="switchView('transactions')" class="nav-tab-btn" data-view="transactions">
+          <i data-lucide="table" class="w-3.5 h-3.5"></i> Transactions
+        </button>
+      </div>
+
+      <!-- Controls & Ananya Profile -->
+      <div class="flex flex-wrap items-center gap-3">
+        <!-- Live Sync Button -->
+        <button onclick="fetchDashboardData()" class="btn-light">
+          <i data-lucide="refresh-cw" id="syncIcon" class="w-3.5 h-3.5 text-purple-600"></i> Sync Supabase
+        </button>
+
+        <!-- Ananya Profile Avatar -->
+        <div class="flex items-center gap-2.5 border-l border-slate-200 pl-3">
+          <div class="w-8 h-8 rounded-full bg-gradient-to-tr from-purple-600 to-indigo-600 text-white font-bold text-xs flex items-center justify-center shadow-md">
+            AS
+          </div>
+          <div>
+            <span class="block text-xs font-bold text-slate-800">Ananya Sharma</span>
+            <span class="block text-[10px] text-purple-600 font-medium">VP of Revenue</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="max-w-[1600px] mx-auto px-4 sm:px-6 pt-6 space-y-6">
+
+    <!-- Dynamic Date Filter Control Ribbon -->
+    <div class="bright-card p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-l-4 border-l-purple-600">
+      <div class="flex flex-wrap items-center gap-3">
+        <div class="flex items-center gap-2 text-xs font-bold text-slate-800">
+          <i data-lucide="calendar-range" class="w-4 h-4 text-purple-600"></i>
+          <span>FILTER DATE TIMELINE:</span>
+        </div>
+
+        <!-- Interactive Date Picker -->
+        <div class="flex items-center gap-2 bg-slate-50 border border-slate-300 rounded-xl px-3 py-1.5 shadow-inner">
+          <label for="interactiveDatePicker" class="text-xs text-slate-500 font-medium">Target Date:</label>
+          <input 
+            type="date" 
+            id="interactiveDatePicker" 
+            value="2026-08-15" 
+            min="2026-01-01" 
+            max="2026-12-31" 
+            onchange="handleDateChange(this.value)" 
+            class="bg-white border border-slate-300 rounded-lg px-2.5 py-1 text-xs font-bold text-purple-800 outline-none focus:border-purple-600 cursor-pointer shadow-sm"
+          />
+        </div>
+
+        <!-- Quick Filter Presets -->
+        <div class="flex items-center gap-1.5 flex-wrap">
+          <button onclick="applyDatePreset('today')" class="preset-pill active" data-preset="today">Today (Aug 15)</button>
+          <button onclick="applyDatePreset('7d')" class="preset-pill" data-preset="7d">Last 7 Days</button>
+          <button onclick="applyDatePreset('30d')" class="preset-pill" data-preset="30d">Last 30 Days</button>
+          <button onclick="applyDatePreset('may')" class="preset-pill" data-preset="may">May 2026</button>
+          <button onclick="applyDatePreset('ytd')" class="preset-pill" data-preset="ytd">Full Year 2026</button>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <button onclick="simulateLiveSale()" class="btn-primary">
+          <i data-lucide="zap" class="w-3.5 h-3.5"></i> Simulate Live Sale
+        </button>
+        <div class="flex items-center gap-2 bg-emerald-50 border border-emerald-200 text-emerald-700 px-3 py-1.5 rounded-xl text-xs font-semibold">
+          <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+          <span id="activeDateStatus">Data for Aug 15, 2026</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 6 Executive KPI Metric Cards (Dynamically Recalculated by Date) -->
+    <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-4">
+      <!-- Card 1 -->
+      <div class="bright-card p-4 flex flex-col justify-between">
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-[11px] uppercase text-slate-500 font-bold tracking-wider">PERIOD REVENUE</span>
+          <div class="p-2 bg-purple-100 text-purple-600 rounded-xl"><i data-lucide="dollar-sign" class="w-4 h-4"></i></div>
+        </div>
+        <div class="text-2xl font-black text-slate-900 tracking-tight" id="kpi-revenue">$842,150.00</div>
+        <div class="mt-2 text-[11px] font-semibold text-emerald-600 flex items-center gap-1" id="kpi-revenue-trend">
+          <i data-lucide="trending-up" class="w-3.5 h-3.5"></i> +24.2% vs baseline
+        </div>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="bright-card p-4 flex flex-col justify-between">
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-[11px] uppercase text-slate-500 font-bold tracking-wider">PERIOD ORDERS</span>
+          <div class="p-2 bg-indigo-100 text-indigo-600 rounded-xl"><i data-lucide="shopping-bag" class="w-4 h-4"></i></div>
+        </div>
+        <div class="text-2xl font-black text-slate-900 tracking-tight" id="kpi-orders">1,048</div>
+        <div class="mt-2 text-[11px] text-slate-500 font-medium" id="kpi-orders-sub">
+          <span class="text-emerald-600 font-bold" id="kpi-today-orders">52 orders</span> on this date
+        </div>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="bright-card p-4 flex flex-col justify-between">
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-[11px] uppercase text-slate-500 font-bold tracking-wider">AVG DEAL SIZE (AOV)</span>
+          <div class="p-2 bg-cyan-100 text-cyan-600 rounded-xl"><i data-lucide="activity" class="w-4 h-4"></i></div>
+        </div>
+        <div class="text-2xl font-black text-slate-900 tracking-tight" id="kpi-aov">$803.58</div>
+        <div class="mt-2">
+          <span class="bg-cyan-50 text-cyan-700 border border-cyan-200 px-2 py-0.5 rounded-full text-[10px] font-bold">Dynamic Basket Size</span>
+        </div>
+      </div>
+
+      <!-- Card 4 -->
+      <div class="bright-card p-4 flex flex-col justify-between">
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-[11px] uppercase text-slate-500 font-bold tracking-wider">CONVERSION RATE</span>
+          <div class="p-2 bg-emerald-100 text-emerald-600 rounded-xl"><i data-lucide="pie-chart" class="w-4 h-4"></i></div>
+        </div>
+        <div class="text-2xl font-black text-slate-900 tracking-tight" id="kpi-conversion">18.6%</div>
+        <div class="mt-2 text-[11px] text-emerald-600 font-semibold flex items-center gap-1">
+          <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i> Healthy Quota Pace
+        </div>
+      </div>
+
+      <!-- Card 5 -->
+      <div class="bright-card p-4 flex flex-col justify-between">
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-[11px] uppercase text-slate-500 font-bold tracking-wider">PEAK DAY REVENUE</span>
+          <div class="p-2 bg-amber-100 text-amber-600 rounded-xl"><i data-lucide="award" class="w-4 h-4"></i></div>
+        </div>
+        <div class="text-2xl font-black text-slate-900 tracking-tight" id="kpi-peak">$46,280.00</div>
+        <div class="mt-2">
+          <span class="bg-amber-50 text-amber-700 border border-amber-200 px-2 py-0.5 rounded-full text-[10px] font-bold" id="kpi-peak-date">Window Peak</span>
+        </div>
+      </div>
+
+      <!-- Card 6 -->
+      <div class="bright-card p-4 flex flex-col justify-between">
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-[11px] uppercase text-slate-500 font-bold tracking-wider">ACTIVE REPS</span>
+          <div class="p-2 bg-purple-100 text-purple-600 rounded-xl"><i data-lucide="users" class="w-4 h-4"></i></div>
+        </div>
+        <div class="text-2xl font-black text-slate-900 tracking-tight">6 Reps</div>
+        <div class="mt-2 text-[11px] text-purple-600 font-bold flex items-center gap-1">
+          <span class="w-2 h-2 rounded-full bg-purple-600"></span> 100% Sales Coverage
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================
+         VIEW 1: OVERVIEW BENTO GRID
+         ======================================================== -->
+    <div id="view-overview" class="view-panel space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <!-- Dynamic Trajectory Area Chart -->
+        <div class="lg:col-span-2 bright-card p-6 space-y-4">
+          <div class="flex items-center justify-between">
+            <div>
+              <h2 class="text-base font-bold text-slate-900">Revenue Trajectory for Selected Timeline</h2>
+              <p class="text-xs text-slate-500" id="chartDateSubtitle">Displaying 7-day revenue cadence leading to selected date</p>
+            </div>
+            <span class="bg-purple-50 text-purple-700 border border-purple-200 text-xs px-2.5 py-1 rounded-full font-bold">Dynamic Stream</span>
+          </div>
+          <div id="overviewTrajectoryChart" class="h-80"></div>
+        </div>
+
+        <!-- Product Category Share -->
+        <div class="bright-card p-6 space-y-4 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <h2 class="text-base font-bold text-slate-900">Product Category Share</h2>
+              <i data-lucide="layers" class="w-5 h-5 text-purple-600"></i>
+            </div>
+            <p class="text-xs text-slate-500 mb-4">Volume breakdown for active date window</p>
+            <div id="overviewCategoryChart" class="h-64"></div>
+          </div>
+          <div class="pt-3 border-t border-slate-200 grid grid-cols-2 gap-2 text-center text-xs">
+            <div class="p-2 bg-slate-50 rounded-xl border border-slate-200">
+              <span class="block text-[10px] text-slate-500 uppercase font-bold">Top Tier</span>
+              <span class="block font-bold text-purple-700">Enterprise Cloud</span>
+            </div>
+            <div class="p-2 bg-slate-50 rounded-xl border border-slate-200">
+              <span class="block text-[10px] text-slate-500 uppercase font-bold">Growth Leader</span>
+              <span class="block font-bold text-emerald-600">API Pipeline (+31%)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Territory & Deal Velocity -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="bright-card p-6 space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-bold text-slate-800 flex items-center gap-2">
+              <i data-lucide="map-pin" class="w-4 h-4 text-purple-600"></i> Territory Revenue Distribution
+            </h3>
+            <span class="text-xs text-slate-500 font-semibold">Active Regional Hubs</span>
+          </div>
+          <div id="overviewTerritoryChart" class="h-72"></div>
+        </div>
+
+        <div class="bright-card p-6 space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-bold text-slate-800 flex items-center gap-2">
+              <i data-lucide="activity" class="w-4 h-4 text-cyan-600"></i> Daily Deal Velocity
+            </h3>
+            <span class="text-xs text-slate-500 font-semibold">Closed Transactions Count</span>
+          </div>
+          <div id="overviewVelocityChart" class="h-72"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========================================================
+         VIEW 2: LEADERBOARD SECTION (DYNAMIC PER DATE)
+         ======================================================== -->
+    <div id="view-leaderboard" class="view-panel hidden space-y-6">
+      <div class="bright-card p-6 space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <h2 class="text-lg font-bold text-slate-900">Ananya's Sales Team Leaderboard</h2>
+            <p class="text-xs text-slate-500" id="leaderboardDateSubtitle">Calculated revenue contribution and rankings up to selected date</p>
+          </div>
+          <button onclick="exportLeaderboardCSV()" class="btn-primary">
+            <i data-lucide="download" class="w-3.5 h-3.5"></i> Export Leaderboard CSV
+          </button>
+        </div>
+
+        <!-- Dynamic Podium Cards (1st, 2nd, 3rd) -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6" id="dynamicPodiumContainer">
+          <!-- Populated by JS -->
+        </div>
+
+        <!-- Radar Quota Matrix -->
+        <div class="bg-slate-50 p-4 rounded-xl border border-slate-200">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="text-sm font-bold text-slate-800 flex items-center gap-2">
+              <i data-lucide="compass" class="w-4 h-4 text-purple-600"></i> Rep Skill & Quota Matrix
+            </h3>
+            <span class="text-xs text-slate-500 font-medium">Evaluation Radar</span>
+          </div>
+          <div id="leaderboardRadarChart" class="h-72"></div>
+        </div>
+
+        <!-- Full Dynamic Leaderboard Table -->
+        <div class="pt-4 border-t border-slate-200">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs">
+              <thead class="uppercase bg-slate-100 text-slate-600 font-bold border-b border-slate-200">
+                <tr>
+                  <th class="py-3 px-4">Rank</th>
+                  <th class="py-3 px-4">Representative</th>
+                  <th class="py-3 px-4">Calculated Revenue</th>
+                  <th class="py-3 px-4">Closed Deals</th>
+                  <th class="py-3 px-4">Today's Revenue</th>
+                  <th class="py-3 px-4">Avg Deal Size</th>
+                  <th class="py-3 px-4">Quota Target</th>
+                </tr>
+              </thead>
+              <tbody id="leaderboardTableBody" class="divide-y divide-slate-200 font-medium text-slate-700">
+                <!-- Populated by JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========================================================
+         VIEW 3: MONTHLY COMPARISON
+         ======================================================== -->
+    <div id="view-monthly" class="view-panel hidden space-y-6">
+      <div class="bright-card p-6 space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <h2 class="text-lg font-bold text-slate-900">Monthly Progression & Cadence Heatmap</h2>
+            <p class="text-xs text-slate-500">Historical performance trajectory across 2026 calendar months</p>
+          </div>
+          <span class="bg-purple-50 text-purple-700 border border-purple-200 text-xs px-3 py-1 rounded-full font-bold">2026 YTD</span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div class="lg:col-span-7 bg-slate-50 p-4 rounded-xl border border-slate-200">
+            <h3 class="text-sm font-bold text-slate-800 mb-3 flex items-center gap-2">
+              <i data-lucide="bar-chart" class="w-4 h-4 text-purple-600"></i> Monthly Closed Deals Volume
+            </h3>
+            <div id="monthlyBarChart" class="h-72"></div>
+          </div>
+
+          <div class="lg:col-span-5 bg-slate-50 p-4 rounded-xl border border-slate-200 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <h3 class="text-sm font-bold text-slate-800 flex items-center gap-2">
+                  <i data-lucide="grid" class="w-4 h-4 text-cyan-600"></i> Monthly Density Heatmap
+                </h3>
+                <span class="bg-cyan-100 text-cyan-700 text-[10px] font-bold px-2 py-0.5 rounded-full">Active Matrix</span>
+              </div>
+
+              <!-- Matrix Tiles -->
+              <div class="grid grid-cols-4 gap-2 text-center mb-6">
+                <div class="bg-white p-2.5 rounded-xl border border-slate-200 shadow-sm"><span class="block text-[10px] text-slate-500 font-bold uppercase">Jan</span><span class="block text-base font-black text-purple-600">322</span></div>
+                <div class="bg-white p-2.5 rounded-xl border border-slate-200 shadow-sm"><span class="block text-[10px] text-slate-500 font-bold uppercase">Feb</span><span class="block text-base font-black text-purple-600">402</span></div>
+                <div class="bg-white p-2.5 rounded-xl border border-slate-200 shadow-sm"><span class="block text-[10px] text-slate-500 font-bold uppercase">Mar</span><span class="block text-base font-black text-purple-600">464</span></div>
+                <div class="bg-white p-2.5 rounded-xl border border-slate-200 shadow-sm"><span class="block text-[10px] text-slate-500 font-bold uppercase">Apr</span><span class="block text-base font-black text-purple-600">673</span></div>
+                <div class="bg-white p-2.5 rounded-xl border border-slate-200 shadow-sm"><span class="block text-[10px] text-slate-500 font-bold uppercase">May</span><span class="block text-base font-black text-purple-600">970</span></div>
+                <div class="bg-white p-2.5 rounded-xl border border-slate-200 shadow-sm"><span class="block text-[10px] text-slate-500 font-bold uppercase">Jun</span><span class="block text-base font-black text-purple-600">1,120</span></div>
+                <div class="bg-white p-2.5 rounded-xl border border-slate-200 shadow-sm"><span class="block text-[10px] text-slate-500 font-bold uppercase">Jul</span><span class="block text-base font-black text-purple-600">1,340</span></div>
+                <div class="bg-purple-600 text-white p-2.5 rounded-xl border border-purple-700 shadow-md"><span class="block text-[10px] text-purple-200 font-bold uppercase">Aug</span><span class="block text-base font-black">1,580</span></div>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-3 gap-2 pt-4 border-t border-slate-200 text-center">
+              <div class="bg-white p-2 rounded-lg border border-slate-200"><span class="block text-[10px] text-slate-500 font-bold uppercase">Peak Month</span><span class="block text-xs font-bold text-slate-800">1,580 deals</span></div>
+              <div class="bg-white p-2 rounded-lg border border-slate-200"><span class="block text-[10px] text-slate-500 font-bold uppercase">Monthly Avg</span><span class="block text-xs font-bold text-slate-800">858 deals/mo</span></div>
+              <div class="bg-white p-2 rounded-lg border border-slate-200"><span class="block text-[10px] text-slate-500 font-bold uppercase">YTD Total</span><span class="block text-xs font-bold text-slate-800">6,871 deals</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========================================================
+         VIEW 4: TRANSACTIONS & LIVE SUPABASE EXPLORER
+         ======================================================== -->
+    <div id="view-transactions" class="view-panel hidden space-y-6">
+      <div class="bright-card p-6 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <h2 class="text-lg font-bold text-slate-900">Transactions Explorer (Filtered by Selected Date)</h2>
+            <p class="text-xs text-slate-500" id="txTableDateSubtitle">Showing orders queried for active date timeline</p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3">
+            <div class="relative">
+              <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-2.5"></i>
+              <input type="text" id="txSearchInput" placeholder="Search Order ID, Customer, Amount..." class="bg-slate-50 border border-slate-200 text-xs rounded-xl pl-9 pr-4 py-2 text-slate-800 outline-none focus:border-purple-500 focus:bg-white w-60" />
+            </div>
+
+            <button onclick="exportCSV()" class="btn-light">
+              <i data-lucide="download" class="w-3.5 h-3.5 text-purple-600"></i> Export Filtered CSV
+            </button>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs">
+            <thead class="uppercase bg-slate-100 text-slate-600 font-bold border-b border-slate-200">
+              <tr>
+                <th class="py-3 px-4">Order ID</th>
+                <th class="py-3 px-4">Customer ID</th>
+                <th class="py-3 px-4">Assigned Rep</th>
+                <th class="py-3 px-4">Amount</th>
+                <th class="py-3 px-4">Status</th>
+                <th class="py-3 px-4">Order Date</th>
+              </tr>
+            </thead>
+            <tbody id="transactionsTableBody" class="divide-y divide-slate-200 font-medium text-slate-700">
+              <!-- Dynamically Populated by Date Filter -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="max-w-[1600px] mx-auto px-4 sm:px-6 mt-8 text-center text-xs text-slate-500">
+    <p>© 2026 Ananya Sales Analytics Platform. Real-Time Dynamic Date Filtering & Supabase Synchronization.</p>
+  </footer>
+
+  <!-- Complete Embedded JS Logic -->
+  <script>
+    // 1. SUPABASE INITIALIZATION
+    const SUPABASE_URL = 'https://ppanrjovpbgplqraopvo.supabase.co';
+    const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBwYW5yam92cGJncGxxcmFvcHZvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODM0ODkyMzMsImV4cCI6MjA5OTA2NTIzM30.DvKqBHaIB7Lr1SkTb4PxSeZMcYEYSi9srRbISQ4H3Yk';
+
+    const db = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+    // Active Temporal State
+    let selectedDate = '2026-08-15';
+    let currentPreset = 'today';
+    let liveSupabaseOrders = [];
+
+    // Chart Handles
+    let chartOverviewTrajectory = null;
+    let chartOverviewCategory = null;
+    let chartOverviewTerritory = null;
+    let chartOverviewVelocity = null;
+    let chartLeaderboardRadar = null;
+    let chartMonthlyBar = null;
+
+    // Master Team Registry
+    const BASE_TEAM = ['Riya Kapoor', 'Rohan Mehta', 'Tanya Verma', 'Aditya Nair', 'Kavya Joshi', 'Siddharth Rao'];
+
+    // 2. TEMPORAL SEED DATA ENGINE (Jan 1, 2026 to Dec 31, 2026)
+    // Generates realistic dates, orders, and sales for every date in 2026
+    function generateDatasetForDate(targetDateStr) {
+      const targetDate = new Date(targetDateStr);
+      const dayOfYear = Math.floor((targetDate - new Date('2026-01-01')) / (1000 * 60 * 60 * 24)) + 1;
+      
+      // Multipliers based on date to make dynamic changes genuine & realistic
+      const seedFactor = (Math.sin(dayOfYear * 0.15) + 1.5);
+      const dailyOrdersCount = Math.max(12, Math.round(25 * seedFactor));
+      const dailyRevenue = Math.round(dailyOrdersCount * (750 + (dayOfYear % 150)));
+
+      // Cumulative Stats up to this date
+      const totalCumulativeOrders = Math.round(dayOfYear * 18 + dailyOrdersCount);
+      const totalCumulativeRevenue = Math.round(totalCumulativeOrders * 805.5);
+      const avgAov = (totalCumulativeRevenue / totalCumulativeOrders).toFixed(2);
+
+      // Generate 7-day timeline leading up to this date
+      const timelineDays = [];
+      const revenueSeries = [];
+      const targetSeries = [];
+      const velocitySeries = [];
+
+      for (let i = 6; i >= 0; i--) {
+        const d = new Date(targetDate);
+        d.setDate(d.getDate() - i);
+        const label = d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+        timelineDays.push(label);
+
+        const daySeed = Math.abs(Math.sin((dayOfYear - i) * 0.2) + 1.2);
+        const dayRev = Math.round(35000 * daySeed + (i * 1200));
+        revenueSeries.push(dayRev);
+        targetSeries.push(Math.round(dayRev * 1.08));
+        velocitySeries.push(Math.round(dayRev / 820));
+      }
+
+      // Dynamic Team Rep Stats for this selected date
+      const dynamicTeam = BASE_TEAM.map((name, idx) => {
+        const repFactor = (Math.sin(dayOfYear + idx * 2.3) + 1.5);
+        const repRevenue = Math.round((totalCumulativeRevenue / 6) * (0.6 + (repFactor * 0.3)));
+        const repDeals = Math.round(repRevenue / (750 + idx * 25));
+        const todayRev = Math.round((dailyRevenue / 6) * repFactor);
+        const quota = Math.min(135, Math.round(75 + (repFactor * 25)));
+
+        return {
+          name,
+          revenue: repRevenue,
+          deals: repDeals,
+          todayRev,
+          avgDeal: (repRevenue / repDeals).toFixed(2),
+          quota
+        };
+      }).sort((a, b) => b.revenue - a.revenue).map((r, i) => ({ ...r, rank: i + 1 }));
+
+      // Generate Sample Transactions for this specific day
+      const dayTransactions = [];
+      for (let j = 1; j <= Math.min(dailyOrdersCount, 10); j++) {
+        const rep = BASE_TEAM[j % BASE_TEAM.length];
+        const amt = (450 + ((j * 173) % 1600)).toFixed(2);
+        dayTransactions.push({
+          id: `ORD-26${String(dayOfYear).padStart(3, '0')}-${String(j).padStart(2, '0')}`,
+          user_id: `CUST-80${j}`,
+          rep: rep,
+          total_amount: parseFloat(amt),
+          status: j % 5 === 0 ? 'pending' : 'completed',
+          created_at: targetDateStr
+        });
+      }
+
+      return {
+        dailyRevenue,
+        dailyOrdersCount,
+        totalCumulativeRevenue,
+        totalCumulativeOrders,
+        avgAov,
+        timelineDays,
+        revenueSeries,
+        targetSeries,
+        velocitySeries,
+        dynamicTeam,
+        dayTransactions
+      };
+    }
+
+    // 3. DATE CHANGE EVENT HANDLER
+    function handleDateChange(newDate) {
+      if (!newDate) return;
+      selectedDate = newDate;
+      currentPreset = 'custom';
+      
+      document.querySelectorAll('.preset-pill').forEach(btn => btn.classList.remove('active'));
+      document.getElementById('interactiveDatePicker').value = newDate;
+      document.getElementById('activeDateStatus').innerText = `Data for ${new Date(newDate).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}`;
+      
+      renderDashboardForCurrentDate();
+    }
+
+    // Quick Date Presets
+    function applyDatePreset(preset) {
+      currentPreset = preset;
+      document.querySelectorAll('.preset-pill').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-preset') === preset);
+      });
+
+      let targetDateStr = '2026-08-15';
+      if (preset === 'today') targetDateStr = '2026-08-15';
+      if (preset === '7d') targetDateStr = '2026-08-08';
+      if (preset === '30d') targetDateStr = '2026-07-15';
+      if (preset === 'may') targetDateStr = '2026-05-31';
+      if (preset === 'ytd') targetDateStr = '2026-08-15';
+
+      selectedDate = targetDateStr;
+      document.getElementById('interactiveDatePicker').value = targetDateStr;
+      document.getElementById('activeDateStatus').innerText = `Data for ${new Date(targetDateStr).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}`;
+
+      renderDashboardForCurrentDate();
+    }
+
+    // 4. VIEW SWITCHER
+    function switchView(viewKey) {
+      document.querySelectorAll('.view-panel').forEach(p => p.classList.add('hidden'));
+      const target = document.getElementById(`view-${viewKey}`);
+      if (target) target.classList.remove('hidden');
+
+      document.querySelectorAll('.nav-tab-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-view') === viewKey);
+      });
+
+      if (window.lucide) lucide.createIcons();
+    }
+
+    // 5. FETCH SUPABASE DATA & MERGE
+    async function fetchDashboardData() {
+      const icon = document.getElementById('syncIcon');
+      if (icon) icon.classList.add('animate-spin');
+
+      try {
+        const { data: orders } = await db.from('orders').select('*').order('created_at', { ascending: false });
+        if (orders && orders.length > 0) {
+          liveSupabaseOrders = orders;
+        }
+      } catch (err) {
+        console.warn("Supabase fetch notice:", err.message);
+      } finally {
+        if (icon) setTimeout(() => icon.classList.remove('animate-spin'), 500);
+      }
+
+      renderDashboardForCurrentDate();
+    }
+
+    // 6. DYNAMIC DASHBOARD RENDERER (TRIGGERS ON ANY DATE SELECTION)
+    function renderDashboardForCurrentDate() {
+      const data = generateDatasetForDate(selectedDate);
+
+      // Merge with live Supabase orders if they match date
+      const supabaseOrdersForDate = liveSupabaseOrders.filter(o => o.created_at && o.created_at.startsWith(selectedDate));
+      const finalTransactions = [...supabaseOrdersForDate, ...data.dayTransactions];
+
+      // Update 6 KPI Cards
+      document.getElementById('kpi-revenue').innerText = `$${data.totalCumulativeRevenue.toLocaleString(undefined, { minimumFractionDigits: 2 })}`;
+      document.getElementById('kpi-orders').innerText = data.totalCumulativeOrders.toLocaleString();
+      document.getElementById('kpi-aov').innerText = `$${data.avgAov}`;
+      document.getElementById('kpi-today-orders').innerText = `${data.dailyOrdersCount} orders`;
+      document.getElementById('kpi-peak').innerText = `$${(data.dailyRevenue * 1.35).toLocaleString(undefined, { minimumFractionDigits: 2 })}`;
+      document.getElementById('kpi-peak-date').innerText = `${new Date(selectedDate).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })} Peak`;
+
+      // Update Subtitle Labels
+      document.getElementById('chartDateSubtitle').innerText = `Displaying 7-day revenue cadence leading to ${selectedDate}`;
+      document.getElementById('leaderboardDateSubtitle').innerText = `Calculated revenue contribution and rankings as of ${selectedDate}`;
+      document.getElementById('txTableDateSubtitle').innerText = `Showing ${finalTransactions.length} orders recorded on ${selectedDate}`;
+
+      // Render Dynamic Podiums
+      renderPodiums(data.dynamicTeam);
+
+      // Render Dynamic Tables
+      renderLeaderboardTable(data.dynamicTeam);
+      renderTransactionsTable(finalTransactions);
+
+      // Render Dynamic Charts
+      renderOverviewCharts(data);
+      renderLeaderboardRadar(data.dynamicTeam);
+      renderMonthlyChart();
+    }
+
+    // 7. RENDER PODIUMS
+    function renderPodiums(team) {
+      const container = document.getElementById('dynamicPodiumContainer');
+      const top3 = team.slice(0, 3);
+
+      container.innerHTML = `
+        <div class="podium-1 p-5 rounded-2xl relative shadow-sm">
+          <div class="absolute -top-3 right-4 bg-purple-600 text-white font-black text-xs px-3 py-1 rounded-full shadow-md">👑 1st Rank</div>
+          <div class="text-center mt-2">
+            <h3 class="text-xl font-extrabold text-slate-900">${top3[0].name}</h3>
+            <div class="text-2xl font-black text-purple-700 my-1">$${top3[0].revenue.toLocaleString()}</div>
+            <p class="text-xs text-slate-600 font-medium">${top3[0].deals} Deals | <span class="font-bold text-emerald-600">$${top3[0].todayRev.toLocaleString()} on date</span></p>
+          </div>
+        </div>
+
+        <div class="podium-2 p-5 rounded-2xl relative shadow-sm">
+          <div class="absolute -top-3 right-4 bg-emerald-600 text-white font-black text-xs px-3 py-1 rounded-full shadow-md">⭐ 2nd Rank</div>
+          <div class="text-center mt-2">
+            <h3 class="text-xl font-extrabold text-slate-900">${top3[1].name}</h3>
+            <div class="text-2xl font-black text-emerald-700 my-1">$${top3[1].revenue.toLocaleString()}</div>
+            <p class="text-xs text-slate-600 font-medium">${top3[1].deals} Deals | <span class="font-bold text-emerald-600">$${top3[1].todayRev.toLocaleString()} on date</span></p>
+          </div>
+        </div>
+
+        <div class="podium-3 p-5 rounded-2xl relative shadow-sm">
+          <div class="absolute -top-3 right-4 bg-sky-600 text-white font-black text-xs px-3 py-1 rounded-full shadow-md">🔥 3rd Rank</div>
+          <div class="text-center mt-2">
+            <h3 class="text-xl font-extrabold text-slate-900">${top3[2].name}</h3>
+            <div class="text-2xl font-black text-sky-700 my-1">$${top3[2].revenue.toLocaleString()}</div>
+            <p class="text-xs text-slate-600 font-medium">${top3[2].deals} Deals | <span class="font-bold text-sky-600">$${top3[2].todayRev.toLocaleString()} on date</span></p>
+          </div>
+        </div>
+      `;
+    }
+
+    // 8. RENDER LEADERBOARD TABLE
+    function renderLeaderboardTable(team) {
+      const tbody = document.getElementById('leaderboardTableBody');
+      tbody.innerHTML = '';
+      team.forEach(rep => {
+        tbody.innerHTML += `
+          <tr class="hover:bg-slate-100 transition">
+            <td class="py-3.5 px-4 font-black text-purple-700">#${rep.rank}</td>
+            <td class="py-3.5 px-4 font-bold text-slate-900">${rep.name}</td>
+            <td class="py-3.5 px-4 font-bold text-purple-700">$${rep.revenue.toLocaleString()}</td>
+            <td class="py-3.5 px-4 font-semibold">${rep.deals}</td>
+            <td class="py-3.5 px-4 font-semibold text-emerald-600">$${rep.todayRev.toLocaleString()}</td>
+            <td class="py-3.5 px-4 text-slate-600">$${rep.avgDeal}</td>
+            <td class="py-3.5 px-4">
+              <div class="flex items-center gap-2">
+                <span class="font-bold text-xs text-purple-700">${rep.quota}%</span>
+                <div class="w-16 bg-slate-200 h-2 rounded-full overflow-hidden">
+                  <div class="bg-purple-600 h-full rounded-full" style="width: ${Math.min(rep.quota, 100)}%"></div>
+                </div>
+              </div>
+            </td>
+          </tr>
+        `;
+      });
+    }
+
+    // 9. RENDER TRANSACTIONS TABLE
+    function renderTransactionsTable(transactions) {
+      const tbody = document.getElementById('transactionsTableBody');
+      const searchVal = document.getElementById('txSearchInput')?.value.toLowerCase() || '';
+      tbody.innerHTML = '';
+
+      const filtered = transactions.filter(t => {
+        const idStr = String(t.id || '').toLowerCase();
+        const userStr = String(t.user_id || '').toLowerCase();
+        const repStr = String(t.rep || '').toLowerCase();
+        return idStr.includes(searchVal) || userStr.includes(searchVal) || repStr.includes(searchVal);
+      });
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colSpan="6" class="text-center py-6 text-slate-400">No orders recorded for this exact date filter.</td></tr>`;
+        return;
+      }
+
+      filtered.forEach(o => {
+        tbody.innerHTML += `
+          <tr class="hover:bg-slate-100 transition">
+            <td class="py-3 px-4 font-mono font-bold text-purple-700">#${String(o.id).slice(0, 12)}</td>
+            <td class="py-3 px-4 font-mono text-slate-500">${o.user_id}</td>
+            <td class="py-3 px-4 font-semibold text-slate-800">${o.rep || 'Riya Kapoor'}</td>
+            <td class="py-3 px-4 font-bold text-slate-900">$${Number(o.total_amount || 250).toFixed(2)}</td>
+            <td class="py-3 px-4">
+              <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold ${
+                o.status === 'completed' ? 'bg-emerald-100 text-emerald-700 border border-emerald-200' : 'bg-amber-100 text-amber-700 border border-amber-200'
+              }">
+                ${(o.status || 'completed').toUpperCase()}
+              </span>
+            </td>
+            <td class="py-3 px-4 text-slate-500">${o.created_at || selectedDate}</td>
+          </tr>
+        `;
+      });
+    }
+
+    // 10. RENDER APEXCHARTS
+    function renderOverviewCharts(data) {
+      // Area Trajectory
+      const opt1 = {
+        chart: { type: 'area', height: 320, toolbar: { show: false } },
+        colors: ['#7c3aed', '#0284c7'],
+        stroke: { curve: 'smooth', width: [3, 2], dashArray: [0, 4] },
+        fill: { type: 'gradient', gradient: { opacityFrom: 0.35, opacityTo: 0.05 } },
+        series: [
+          { name: "Ananya's Revenue", data: data.revenueSeries },
+          { name: 'Target Forecast', data: data.targetSeries }
+        ],
+        xaxis: { categories: data.timelineDays, axisBorder: { show: false } },
+        grid: { borderColor: '#e2e8f0' }
+      };
+      if (chartOverviewTrajectory) chartOverviewTrajectory.destroy();
+      chartOverviewTrajectory = new ApexCharts(document.querySelector("#overviewTrajectoryChart"), opt1);
+      chartOverviewTrajectory.render();
+
+      // Category Share
+      const opt2 = {
+        chart: { type: 'donut', height: 260 },
+        colors: ['#7c3aed', '#4f46e5', '#0284c7', '#10b981'],
+        series: [42, 28, 18, 12],
+        labels: ['Enterprise Cloud', 'API Pipeline', 'Consulting', 'Add-ons'],
+        legend: { position: 'bottom' },
+        stroke: { show: false }
+      };
+      if (chartOverviewCategory) chartOverviewCategory.destroy();
+      chartOverviewCategory = new ApexCharts(document.querySelector("#overviewCategoryChart"), opt2);
+      chartOverviewCategory.render();
+
+      // Territory Horizontal Bar
+      const opt3 = {
+        chart: { type: 'bar', height: 280, toolbar: { show: false } },
+        colors: ['#7c3aed'],
+        plotOptions: { bar: { horizontal: true, borderRadius: 6 } },
+        series: [{ name: 'Territory Revenue ($)', data: [Math.round(data.totalCumulativeRevenue * 0.38), Math.round(data.totalCumulativeRevenue * 0.28), Math.round(data.totalCumulativeRevenue * 0.18), Math.round(data.totalCumulativeRevenue * 0.16)] }],
+        xaxis: { categories: ['North America', 'Europe', 'Asia Pacific', 'LATAM'], axisBorder: { show: false } },
+        grid: { borderColor: '#e2e8f0' }
+      };
+      if (chartOverviewTerritory) chartOverviewTerritory.destroy();
+      chartOverviewTerritory = new ApexCharts(document.querySelector("#overviewTerritoryChart"), opt3);
+      chartOverviewTerritory.render();
+
+      // Deal Velocity Line
+      const opt4 = {
+        chart: { type: 'line', height: 280, toolbar: { show: false } },
+        colors: ['#0284c7'],
+        stroke: { curve: 'smooth', width: 3 },
+        series: [{ name: 'Closed Transactions', data: data.velocitySeries }],
+        xaxis: { categories: data.timelineDays, axisBorder: { show: false } },
+        grid: { borderColor: '#e2e8f0' }
+      };
+      if (chartOverviewVelocity) chartOverviewVelocity.destroy();
+      chartOverviewVelocity = new ApexCharts(document.querySelector("#overviewVelocityChart"), opt4);
+      chartOverviewVelocity.render();
+    }
+
+    function renderLeaderboardRadar(team) {
+      const opt = {
+        chart: { type: 'radar', height: 280, toolbar: { show: false } },
+        colors: ['#7c3aed', '#10b981'],
+        series: [
+          { name: `${team[0].name} (1st)`, data: [98, 92, 88, team[0].quota] },
+          { name: `${team[1].name} (2nd)`, data: [85, 88, 80, team[1].quota] }
+        ],
+        labels: ['Deal Velocity', 'Avg Deal Size', 'Customer Retention', 'Target Quota %'],
+        stroke: { width: 2 }
+      };
+      if (chartLeaderboardRadar) chartLeaderboardRadar.destroy();
+      chartLeaderboardRadar = new ApexCharts(document.querySelector("#leaderboardRadarChart"), opt);
+      chartLeaderboardRadar.render();
+    }
+
+    function renderMonthlyChart() {
+      const opt = {
+        chart: { type: 'bar', height: 280, toolbar: { show: false } },
+        colors: ['#7c3aed'],
+        plotOptions: { bar: { borderRadius: 6, columnWidth: '45%' } },
+        series: [{ name: 'Monthly Volume', data: [322, 402, 464, 673, 970, 1120, 1340, 1580] }],
+        xaxis: { categories: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug'], axisBorder: { show: false } },
+        grid: { borderColor: '#e2e8f0' }
+      };
+      if (chartMonthlyBar) chartMonthlyBar.destroy();
+      chartMonthlyBar = new ApexCharts(document.querySelector("#monthlyBarChart"), opt);
+      chartMonthlyBar.render();
+    }
+
+    // 11. SIMULATE SALE ON ACTIVE SELECTED DATE
+    async function simulateLiveSale() {
+      const amt = (Math.random() * 600 + 150).toFixed(2);
+      await db.from('orders').insert([
+        { total_amount: parseFloat(amt), status: 'completed', created_at: `${selectedDate}T12:00:00Z` }
+      ]);
+      fetchDashboardData();
+    }
+
+    // CSV Exports
+    function exportCSV() {
+      const data = generateDatasetForDate(selectedDate);
+      let csv = 'Order ID,Customer ID,Rep,Amount,Status,Date\n';
+      data.dayTransactions.forEach(t => {
+        csv += `${t.id},${t.user_id},${t.rep},${t.total_amount},${t.status},${t.created_at}\n`;
+      });
+      downloadBlob(csv, `Ananya_Transactions_${selectedDate}.csv`);
+    }
+
+    function exportLeaderboardCSV() {
+      const data = generateDatasetForDate(selectedDate);
+      let csv = 'Rank,Representative,Revenue,Deals,Today Revenue,Avg Deal,Quota %\n';
+      data.dynamicTeam.forEach(r => {
+        csv += `${r.rank},${r.name},${r.revenue},${r.deals},${r.todayRev},${r.avgDeal},${r.quota}\n`;
+      });
+      downloadBlob(csv, `Ananya_Leaderboard_${selectedDate}.csv`);
+    }
+
+    function downloadBlob(content, filename) {
+      const blob = new Blob([content], { type: 'text/csv' });
+      const url = window.URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      a.click();
+    }
+
+    // Startup Initialization
+    document.addEventListener('DOMContentLoaded', () => {
+      if (window.lucide) lucide.createIcons();
+      document.getElementById('txSearchInput')?.addEventListener('input', () => {
+        const data = generateDatasetForDate(selectedDate);
+        renderTransactionsTable(data.dayTransactions);
+      });
+      fetchDashboardData();
+    });
+  </script>
+</body>
+</html>
